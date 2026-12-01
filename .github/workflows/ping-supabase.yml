@@ -2,16 +2,17 @@ name: Ping Supabase
 
 on:
   schedule:
-    - cron: '0 0 * * *'   # setiap hari, 00:00 UTC
+    - cron: '0 */12 * * *'
   workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Query tabel Supabase
+      - name: Ping database Supabase
         run: |
-          curl -sS --fail-with-body \
-            "https://mzmbdqodoycauatcdgre.supabase.co/rest/v1/kelas?select=id&limit=1" \
+          curl -sS --fail-with-body -X POST \
+            "https://mzmbdqodoycauatcdgre.supabase.co/rest/v1/rpc/ping" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
+            -H "Content-Type: application/json" \
+            -d '{}'
